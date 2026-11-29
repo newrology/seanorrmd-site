@@ -14,6 +14,7 @@ export const PROFILES = [
   { label: "ResearchGate", url: "https://www.researchgate.net/profile/Sean-Orr-4" },
   { label: "Medium", url: "https://medium.com/@drseanorr" },
   { label: "Instagram", url: "https://www.instagram.com/seanorrmd/" },
+  { label: "X", url: "https://x.com/AxionNeuro" },
   { label: "YouTube", url: "https://www.youtube.com/@TheNeurogenesisProject" },
 ] as const;
 
