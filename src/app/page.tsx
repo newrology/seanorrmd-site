@@ -30,8 +30,8 @@ const properties = [
   },
   {
     name: "The Neuroeconomy",
-    description: "Weekly newsletter on brain health & performance",
-    href: "https://neurogenesisproject.com/newsletter",
+    description: "A clinical definition: why brain function now drives economic value",
+    href: "https://neurogenesisproject.com/blog/what-is-the-neuroeconomy",
   },
 ];
 
