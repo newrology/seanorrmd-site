@@ -5,6 +5,7 @@ const isDev = process.env.NODE_ENV === "development";
 // Content Security Policy without nonces (see Next.js guide
 // "content-security-policy"). The site loads nothing from other origins:
 // fonts and images are self-hosted and the contact form posts to /api/contact.
+// The one exception is a click-to-play YouTube video on the Media page.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
@@ -12,6 +13,9 @@ const csp = [
   "img-src 'self' blob: data:",
   "font-src 'self'",
   "connect-src 'self'",
+  // Media page videos play from YouTube's privacy-enhanced domain, only after
+  // the visitor presses play (components/video-facade.tsx).
+  "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

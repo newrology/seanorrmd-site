@@ -60,6 +60,11 @@ export default function PrivacyPage() {
             cookie banner. If that ever changes, I will update this notice and ask for your consent
             before setting any non-essential cookie.
           </p>
+          <p>
+            The Media page can play interview videos hosted on YouTube. Nothing loads from YouTube
+            until you press play. The video then plays in YouTube&apos;s privacy-enhanced mode, from
+            youtube-nocookie.com, and Google&apos;s privacy policy applies to that playback.
+          </p>
 
           <h2>How I use information</h2>
           <ul>

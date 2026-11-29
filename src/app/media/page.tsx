@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/editorial";
+import { VideoFacade } from "@/components/video-facade";
+import { APPEARANCES } from "@/lib/appearances";
+import { SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
@@ -9,14 +12,38 @@ export const metadata = pageMeta({
   path: "/media",
 });
 
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const appearancesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE_URL}/media#appearances`,
+  url: `${SITE_URL}/media`,
+  name: "Media and speaking: Sean C. Orr, M.D.",
+  about: { "@id": `${SITE_URL}/#person` },
+  hasPart: APPEARANCES.map((a) => ({
+    "@type": "VideoObject",
+    name: a.title,
+    description: a.summary,
+    uploadDate: a.date,
+    thumbnailUrl: `https://i.ytimg.com/vi/${a.youtubeId}/hqdefault.jpg`,
+    contentUrl: `https://www.youtube.com/watch?v=${a.youtubeId}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${a.youtubeId}`,
+    url: a.sourceUrl,
+    publisher: { "@type": "Organization", name: a.outlet },
+    actor: { "@id": `${SITE_URL}/#person` },
+  })),
+};
+
 const placeholderSections = [
   {
     title: "Press Mentions",
     description: "Featured coverage and media mentions.",
-  },
-  {
-    title: "Podcast Appearances",
-    description: "Guest appearances on podcasts and interview series.",
   },
   {
     title: "Conference Talks",
@@ -27,6 +54,10 @@ const placeholderSections = [
 export default function MediaPage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appearancesJsonLd).replace(/</g, "\\u003c") }}
+      />
       <PageHeader eyebrow="Press" title="Media & Speaking">
         <p>
           Talks, interviews, and media appearances. For media inquiries, please
@@ -77,8 +108,50 @@ export default function MediaPage() {
           </div>
         </section>
 
+        {/* Podcast and TV appearances */}
+        <section className="mt-16" aria-labelledby="appearances-heading">
+          <span className="rule-gold" aria-hidden="true" />
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            Interviews
+          </p>
+          <h2 id="appearances-heading" className="mt-3 font-serif text-4xl font-medium text-navy">
+            Podcast &amp; TV Appearances
+          </h2>
+          <div className="mt-10 space-y-14">
+            {APPEARANCES.map((a) => (
+              <article key={a.youtubeId} className="grid items-start gap-8 lg:grid-cols-5">
+                <div className="lg:col-span-3">
+                  <VideoFacade youtubeId={a.youtubeId} title={a.title} />
+                </div>
+                <div className="lg:col-span-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-deep">
+                    {a.outlet}
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-navy">
+                    {a.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-navy/70">
+                    {a.show}
+                    {a.host ? ` · Host ${a.host}` : ""} ·{" "}
+                    <time dateTime={a.date}>{dateFormat.format(new Date(a.date))}</time>
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-navy/80">{a.summary}</p>
+                  <a
+                    href={a.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-block text-sm font-semibold text-gold-deep underline underline-offset-4 hover:text-navy"
+                  >
+                    View on {a.outlet} <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* Placeholder sections */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
           {placeholderSections.map((section) => (
             <div
               key={section.title}
