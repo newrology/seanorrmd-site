@@ -87,3 +87,12 @@ export function PullQuote({
     </figure>
   );
 }
+
+/** Readable long-form body for legal pages and blog posts. */
+export function Prose({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto max-w-3xl text-base leading-relaxed text-navy/80 [&_a]:font-medium [&_a]:text-gold-deep [&_a]:underline [&_a]:decoration-gold/50 [&_a]:underline-offset-4 hover:[&_a]:text-navy [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-navy [&_h3]:mt-8 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:uppercase [&_h3]:tracking-[0.12em] [&_h3]:text-gold-deep [&_li]:mt-2 [&_p]:mt-4 [&_strong]:text-navy [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
+      {children}
+    </div>
+  );
+}

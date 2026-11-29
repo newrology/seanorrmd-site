@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
-import { personJsonLd, SITE_URL } from "@/lib/site";
+import { personJsonLd, PROPERTIES, SITE_URL, SOCIAL } from "@/lib/site";
+
+const COPYRIGHT_YEAR = 2026;
 
 export const metadata: Metadata = {
   title: {
@@ -52,6 +54,7 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/ventures", label: "Ventures" },
   { href: "/media", label: "Media" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -94,64 +97,57 @@ function Header() {
   );
 }
 
+const footerLink = "text-sm text-cream/70 transition-colors hover:text-gold";
+const footerHeading = "text-xs font-semibold uppercase tracking-[0.2em] text-gold/80";
+
 function Footer() {
   return (
     <footer className="border-t-2 border-gold/60 bg-navy text-cream/70">
       <div className="mx-auto max-w-5xl px-6 py-12">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-          <div className="text-center md:shrink-0 md:text-left">
-            <p className="font-serif text-2xl text-cream">
-              Sean C. Orr, M.D.
-            </p>
+        <div className="grid gap-10 text-center sm:grid-cols-2 sm:text-left md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="sm:col-span-2 md:col-span-1">
+            <p className="font-serif text-2xl text-cream">Sean C. Orr, M.D.</p>
             <p className="mt-1 text-xs uppercase tracking-[0.15em] text-gold/80">
               Neurologist &middot; Physician Entrepreneur &middot; Media Operator
             </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 md:justify-end">
-            <a
-              href="https://neurogenesisproject.com"
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="text-xs text-cream/70 transition-colors hover:text-gold"
-            >
-              The Neurogenesis Project
-            </a>
-            <a
-              href="https://myactionpotential.com"
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="text-xs text-cream/70 transition-colors hover:text-gold"
-            >
-              Action Potential
-            </a>
-            <a
-              href="https://floridadoctormagazine.com"
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="text-xs text-cream/70 transition-colors hover:text-gold"
-            >
-              Florida Doctor Magazine
-            </a>
-            <a
-              href="https://www.youtube.com/@TheNeurogenesisProject"
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="text-xs text-cream/70 transition-colors hover:text-gold"
-            >
-              YouTube
-            </a>
-            <a
-              href="https://www.linkedin.com/in/seanorrmd/"
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="text-xs text-cream/70 transition-colors hover:text-gold"
-            >
-              LinkedIn
-            </a>
-          </div>
+          <nav aria-label="Ventures">
+            <h2 className={footerHeading}>Ventures</h2>
+            <ul className="mt-4 space-y-2">
+              {PROPERTIES.map((p) => (
+                <li key={p.url}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className={footerLink}>
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Social media">
+            <h2 className={footerHeading}>Follow</h2>
+            <ul className="mt-4 space-y-2">
+              {SOCIAL.map((p) => (
+                <li key={p.url}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer me" className={footerLink}>
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div className="mt-8 border-t border-cream/10 pt-6 text-center text-xs text-cream/55">
-          &copy; 2026 Sean C. Orr, M.D. Professional information only, not medical advice.
+        <div className="mt-10 flex flex-col items-center gap-3 border-t border-cream/10 pt-6 text-xs text-cream/55 md:flex-row md:justify-between">
+          <p className="text-center md:text-left">
+            &copy; {COPYRIGHT_YEAR} Sean C. Orr, M.D. Professional information only, not medical advice.
+          </p>
+          <ul className="flex gap-5">
+            <li>
+              <Link href="/privacy" className="transition-colors hover:text-gold">Privacy Notice</Link>
+            </li>
+            <li>
+              <Link href="/terms" className="transition-colors hover:text-gold">Terms of Service</Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

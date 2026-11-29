@@ -17,6 +17,25 @@ export const PROFILES = [
   { label: "YouTube", url: "https://www.youtube.com/@TheNeurogenesisProject" },
 ] as const;
 
+// Business properties linked in the footer.
+export const PROPERTIES = [
+  { label: "The Neurogenesis Project", url: "https://neurogenesisproject.com" },
+  { label: "Action Potential Supplements", url: "https://myactionpotential.com" },
+  { label: "Doctor Media Group", url: "https://doctormediagroup.com" },
+  { label: "Florida Doctor Magazine", url: "https://floridadoctormagazine.com" },
+] as const;
+
+// Social accounts linked in the footer. Instagram and X are Sean's own
+// accounts; Facebook and TikTok are The Neurogenesis Project's.
+export const SOCIAL = [
+  { label: "Instagram", url: "https://www.instagram.com/seanorrmd/" },
+  { label: "Facebook", url: "https://www.facebook.com/NeuroGenesisProject/" },
+  { label: "X", url: "https://x.com/AxionNeuro" },
+  { label: "TikTok", url: "https://www.tiktok.com/@neurogenesisproje" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/seanorrmd/" },
+  { label: "YouTube", url: "https://www.youtube.com/@TheNeurogenesisProject" },
+] as const;
+
 // Approved public wording for the fellowship (matches the UAB certificate).
 export const FELLOWSHIP =
   "Fellowship in Vascular and Critical Care Neurology (UAB), with training in endovascular intervention";
@@ -56,7 +75,7 @@ export const personJsonLd = {
   affiliation: [
     NGP,
     { "@type": "Organization", name: "Action Potential Supplements", url: "https://myactionpotential.com" },
-    { "@type": "Organization", name: "Doctor Media Group", legalName: "Doctor Media Group LLC" },
+    { "@type": "Organization", name: "Doctor Media Group", legalName: "Doctor Media Group LLC", url: "https://doctormediagroup.com" },
     { "@type": "Organization", name: "Florida Doctor Magazine", url: "https://floridadoctormagazine.com" },
   ],
   alumniOf: [USF, UAB],

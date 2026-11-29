@@ -19,9 +19,9 @@ const properties = [
     href: "https://myactionpotential.com",
   },
   {
-    name: "Florida Doctor Magazine",
-    description: "Physician advocacy & medical media",
-    href: "https://floridadoctormagazine.com",
+    name: "Doctor Media Group",
+    description: "Physician media & advocacy, home of Florida Doctor Magazine",
+    href: "https://doctormediagroup.com",
   },
   {
     name: "The Braincast",

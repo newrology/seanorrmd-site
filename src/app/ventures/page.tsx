@@ -38,12 +38,12 @@ const ventures = [
     role: "CEO",
     description:
       "Umbrella media entity with a mission: help physicians find their voice as leaders. Advocate for physician autonomy and professional security through media, community, and infrastructure.",
-    href: null,
+    href: "https://doctormediagroup.com",
     status: "active" as const,
   },
   {
     name: "Physician Defense",
-    role: "Founder",
+    role: "Co-Founder",
     description:
       "Physician advocacy and legal protection — building the resources and community that physicians need to defend their careers, their licenses, and their autonomy.",
     href: null,
