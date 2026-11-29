@@ -1,21 +1,25 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, PageHeader, PullQuote } from "@/components/editorial";
-import { FELLOWSHIP, PROFILES } from "@/lib/site";
+import { FELLOWSHIP, PROFILES, profilePageJsonLd } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "About",
   description:
     "Fellowship-trained neurologist, among the first generation of interventional neurologists. Career spanning stroke center leadership, biotech innovation, and physician entrepreneurship.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const externalLinks = PROFILES.map((p) => ({ label: p.label, href: p.url }));
 
 export default function AboutPage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd).replace(/</g, "\\u003c") }}
+      />
       <PageHeader eyebrow="Biography" title="About">
         <p>{FELLOWSHIP}.</p>
       </PageHeader>
@@ -131,7 +135,7 @@ export default function AboutPage() {
                   <p className="font-serif text-xl text-navy">{item.title}</p>
                   <p className="text-sm text-gray">{item.org}</p>
                   {item.note && (
-                    <p className="mt-1 text-sm leading-relaxed text-navy/60">
+                    <p className="mt-1 text-sm leading-relaxed text-navy/70">
                       {item.note}
                     </p>
                   )}

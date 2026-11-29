@@ -54,8 +54,16 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--gold);
+  /* Darker gold on light backgrounds meets the 3:1 contrast WCAG 2.2 asks of
+     focus indicators; the bright gold is kept on the dark bands. */
+  outline: 2px solid var(--gold-deep);
   outline-offset: 2px;
+}
+
+.band-dark :focus-visible,
+footer :focus-visible,
+.bg-navy:focus-visible {
+  outline-color: var(--gold);
 }
 
 /* Dark band: deep navy with a soft warm glow, like a lamp-lit study. */

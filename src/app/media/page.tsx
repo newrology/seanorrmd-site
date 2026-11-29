@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/editorial";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Media & Speaking",
   description:
     "Press mentions, podcast appearances, conference talks, and The Braincast video series from Dr. Sean C. Orr.",
-  alternates: { canonical: "/media" },
-};
+  path: "/media",
+});
 
 const placeholderSections = [
   {
@@ -86,7 +86,7 @@ export default function MediaPage() {
             >
               <h3 className="font-serif text-xl text-navy">{section.title}</h3>
               <p className="mt-2 text-sm text-gray">{section.description}</p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] text-navy/55">
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.15em] text-navy/70">
                 Coming soon
               </p>
             </div>

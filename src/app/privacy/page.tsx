@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, Prose } from "@/components/editorial";
 import { CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Privacy Notice",
   description:
     "How seanorrmd.com collects, uses, and protects personal information, including rights under the GDPR and California law (CCPA/CPRA).",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const LAST_UPDATED = "November 29, 2026";
 

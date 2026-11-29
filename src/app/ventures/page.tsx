@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { PageHeader, PullQuote } from "@/components/editorial";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Ventures",
   description:
     "The interconnected portfolio of physician-led ventures in brain health, supplements, physician advocacy, and medical media.",
-  alternates: { canonical: "/ventures" },
-};
+  path: "/ventures",
+});
 
 const ventures = [
   {

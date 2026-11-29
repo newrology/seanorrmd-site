@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, Prose } from "@/components/editorial";
 import { CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Terms of Service",
-  description: "Terms that govern use of seanorrmd.com, including the medical disclaimer.",
-  alternates: { canonical: "/terms" },
-};
+  description:
+    "Terms that govern use of seanorrmd.com, including the medical disclaimer.",
+  path: "/terms",
+});
 
 const LAST_UPDATED = "November 29, 2026";
 

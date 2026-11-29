@@ -10,7 +10,30 @@
 import { CONTACT_EMAIL } from "@/lib/site";
 import { str, validate, type Payload } from "@/lib/contact";
 
+// Accept submissions only from this site's own pages. Browsers send
+// Sec-Fetch-Site and Origin on form posts; a cross-site post is a script or
+// another site trying to use the form, so it is refused.
+function isSameOrigin(req: Request): boolean {
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return false;
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== new URL(req.url).host) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 export async function POST(req: Request) {
+  if (!isSameOrigin(req)) {
+    return Response.json({ error: "This form only accepts messages sent from seanorrmd.com." }, { status: 403 });
+  }
+  if (!(req.headers.get("content-type") ?? "").includes("application/json")) {
+    return Response.json({ error: "The form data could not be read." }, { status: 415 });
+  }
   let body: Payload;
   try {
     body = (await req.json()) as Payload;

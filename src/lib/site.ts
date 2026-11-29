@@ -16,6 +16,7 @@ export const PROFILES = [
   { label: "Instagram", url: "https://www.instagram.com/seanorrmd/" },
   { label: "X", url: "https://x.com/AxionNeuro" },
   { label: "YouTube", url: "https://www.youtube.com/@TheNeurogenesisProject" },
+  { label: "The Neurogenesis Project bio", url: "https://neurogenesisproject.com/about/dr-sean-orr" },
 ] as const;
 
 // Business properties linked in the footer.
@@ -68,6 +69,7 @@ export const personJsonLd = {
   honorificSuffix: "M.D.",
   alternateName: ["Sean C. Orr, M.D.", "Dr. Sean Orr", "Sean Orr MD"],
   url: SITE_URL,
+  mainEntityOfPage: { "@id": `${SITE_URL}/about#profilepage` },
   image: `${SITE_URL}/sean-orr-md-headshot.jpg`,
   jobTitle: "Co-founder and Chief Medical Officer, The Neurogenesis Project",
   description:
@@ -110,4 +112,25 @@ export const personJsonLd = {
     "Physician advocacy",
   ],
   sameAs: PROFILES.map((p) => p.url),
+};
+
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: "Sean C. Orr, M.D.",
+  inLanguage: "en-US",
+  publisher: { "@id": `${SITE_URL}/#person` },
+  about: { "@id": `${SITE_URL}/#person` },
+};
+
+export const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/about#profilepage`,
+  url: `${SITE_URL}/about`,
+  name: "About Sean C. Orr, M.D.",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  mainEntity: { "@id": `${SITE_URL}/#person` },
 };

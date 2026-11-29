@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/editorial";
 import { sortedPosts } from "@/lib/posts";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Blog",
   description:
     "Essays by Sean C. Orr, M.D. on brain health, The Neuroeconomy, and physician-led medicine.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+});
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",

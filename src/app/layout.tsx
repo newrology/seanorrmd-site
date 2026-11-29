@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
-import { personJsonLd, PROPERTIES, SITE_URL, SOCIAL } from "@/lib/site";
+import { personJsonLd, PROPERTIES, SITE_URL, SOCIAL, websiteJsonLd } from "@/lib/site";
 
 const COPYRIGHT_YEAR = 2026;
 
@@ -142,6 +142,9 @@ function Footer() {
           </p>
           <ul className="flex gap-5">
             <li>
+              <Link href="/faq" className="transition-colors hover:text-gold">FAQ</Link>
+            </li>
+            <li>
               <Link href="/privacy" className="transition-colors hover:text-gold">Privacy Notice</Link>
             </li>
             <li>
@@ -166,10 +169,20 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-cream text-navy">
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-navy px-4 py-2 text-sm font-semibold text-cream focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         <Footer />
       </body>
     </html>
