@@ -27,12 +27,13 @@ export const PROPERTIES = [
 ] as const;
 
 // Social accounts linked in the footer. Instagram and X are Sean's own
-// accounts; Facebook and TikTok are The Neurogenesis Project's.
+// accounts; Facebook is The Neurogenesis Project's and TikTok is Action
+// Potential Supplements' (Sean's choice, Nov 29 2026).
 export const SOCIAL = [
   { label: "Instagram", url: "https://www.instagram.com/seanorrmd/" },
   { label: "Facebook", url: "https://www.facebook.com/NeuroGenesisProject/" },
   { label: "X", url: "https://x.com/AxionNeuro" },
-  { label: "TikTok", url: "https://www.tiktok.com/@neurogenesisproje" },
+  { label: "TikTok", url: "https://www.tiktok.com/@myactionpotential" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/seanorrmd/" },
   { label: "YouTube", url: "https://www.youtube.com/@TheNeurogenesisProject" },
 ] as const;
