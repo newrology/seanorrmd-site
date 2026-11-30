@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { personJsonLd, PROPERTIES, SITE_URL, SOCIAL, websiteJsonLd } from "@/lib/site";
@@ -184,6 +185,7 @@ export default function RootLayout({
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

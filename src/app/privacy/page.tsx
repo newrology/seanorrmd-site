@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const LAST_UPDATED = "November 29, 2026";
+const LAST_UPDATED = "November 30, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -54,11 +54,17 @@ export default function PrivacyPage() {
           </p>
           <h3>Cookies and tracking</h3>
           <p>
-            The Site does not use cookies, analytics, advertising pixels, or other tracking
-            technologies, and it does not build profiles of visitors. Fonts are served from the Site
-            itself, not from a third party. Because no non-essential cookies are set, there is no
-            cookie banner. If that ever changes, I will update this notice and ask for your consent
-            before setting any non-essential cookie.
+            The Site does not use cookies, advertising pixels, or tracking technologies that follow
+            you across other websites, and it does not build profiles of visitors. Fonts are served
+            from the Site itself, not from a third party. Because no non-essential cookies are set,
+            there is no cookie banner. If that ever changes, I will update this notice and ask for
+            your consent before setting any non-essential cookie.
+          </p>
+          <p>
+            To see which pages people read, the Site counts page views with Vercel Web Analytics,
+            provided by its hosting company. It sets no cookies and does not identify you. For each
+            page view it records the page, the referring site, your country, and your browser,
+            operating system and device type, and I see only the totals.
           </p>
           <p>
             The Media page can play interview videos hosted on YouTube. Nothing loads from YouTube
@@ -106,8 +112,8 @@ export default function PrivacyPage() {
           </p>
           <ul>
             <li>
-              <strong>Vercel Inc.</strong> hosts the Site and keeps the technical logs described
-              above.
+              <strong>Vercel Inc.</strong> hosts the Site, keeps the technical logs described
+              above, and provides the cookie-free page counts.
             </li>
             <li>
               <strong>Resend</strong> delivers contact-form messages to my email inbox.
