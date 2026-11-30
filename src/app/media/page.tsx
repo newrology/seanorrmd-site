@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/editorial";
 import { VideoFacade } from "@/components/video-facade";
 import { APPEARANCES } from "@/lib/appearances";
+import { TALKS } from "@/lib/talks";
 import { SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
@@ -40,14 +41,24 @@ const appearancesJsonLd = {
   })),
 };
 
+const talksJsonLd = TALKS.map((t) => ({
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: `${t.event}: ${t.session}`,
+  startDate: t.date,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: {
+    "@type": "Place",
+    name: t.venue,
+    address: t.city,
+  },
+  performer: { "@id": `${SITE_URL}/#person` },
+}));
+
 const placeholderSections = [
   {
     title: "Press Mentions",
     description: "Featured coverage and media mentions.",
-  },
-  {
-    title: "Conference Talks",
-    description: "Speaking engagements and conference presentations.",
   },
 ];
 
@@ -57,6 +68,10 @@ export default function MediaPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appearancesJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(talksJsonLd).replace(/</g, "\\u003c") }}
       />
       <PageHeader eyebrow="Press" title="Media & Speaking">
         <p>
@@ -150,8 +165,39 @@ export default function MediaPage() {
           </div>
         </section>
 
+        {/* Conference talks */}
+        <section className="mt-16" aria-labelledby="talks-heading">
+          <span className="rule-gold" aria-hidden="true" />
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            Speaking
+          </p>
+          <h2 id="talks-heading" className="mt-3 font-serif text-4xl font-medium text-navy">
+            Conference Talks
+          </h2>
+          <ul className="mt-10 divide-y divide-navy/10 border-y border-navy/10">
+            {TALKS.map((t) => (
+              <li key={`${t.date}-${t.session}`} className="grid gap-2 py-8 md:grid-cols-4 md:gap-8">
+                <p className="text-sm font-semibold text-gold-deep">
+                  <time dateTime={t.date}>{dateFormat.format(new Date(t.date))}</time>
+                </p>
+                <div className="md:col-span-3">
+                  <h3 className="font-serif text-2xl font-medium leading-snug text-navy">
+                    {t.session}
+                  </h3>
+                  <p className="mt-2 text-base text-navy/80">
+                    {t.role} · {t.event}
+                  </p>
+                  <p className="mt-1 text-sm text-navy/70">
+                    {t.venue}, {t.city}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Placeholder sections */}
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid gap-6">
           {placeholderSections.map((section) => (
             <div
               key={section.title}

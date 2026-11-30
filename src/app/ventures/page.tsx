@@ -54,7 +54,7 @@ const ventures = [
     role: "Co-Founder",
     description:
       "Physician membership organization. Keeping physicians sovereign — staying independent while the ecosystem supplies infrastructure — rather than forcing them into employment or franchise models.",
-    href: null,
+    href: "https://atlasaccord.com",
     status: "building" as const,
   },
 ];
