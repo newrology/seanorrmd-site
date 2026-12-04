@@ -44,6 +44,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/about": "2026-11-29",
   "/ventures": "2026-11-30",
   "/media": "2026-11-30",
+  "/publications": "2026-12-04",
   "/blog": "2026-11-29",
   "/faq": "2026-11-29",
   "/contact": "2026-11-29",

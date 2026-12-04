@@ -55,6 +55,7 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/ventures", label: "Ventures" },
   { href: "/media", label: "Media" },
+  { href: "/publications", label: "Publications" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -81,7 +82,7 @@ function Header() {
             </li>
           ))}
         </ul>
-        <ul className="flex gap-3 sm:gap-4 md:hidden">
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 sm:gap-x-4 md:hidden">
           {navLinks.slice(1).map((link) => (
             <li key={link.href}>
               <Link
