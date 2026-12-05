@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Eyebrow, PageHeader } from "@/components/editorial";
-import { SITE_URL } from "@/lib/site";
+import { BOOKING_URL, ONE_SHEET_PATH, SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
@@ -33,8 +33,8 @@ const talks = [
 ];
 
 const steps = [
-  "Send the event, date, audience, and format.",
-  "We set up a short call to see if it's a fit.",
+  "Book a 15-minute call, or send the event, date, audience, and format.",
+  "We talk through the room and the topic to see if it's a fit.",
   "You get a confirmed topic, bio, and headshot for your program.",
 ];
 
@@ -50,7 +50,7 @@ const speakingJsonLd = {
     "Keynotes, panels, and interviews with Dr. Sean C. Orr on The Neuroeconomy, stroke care, and physician independence.",
   isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@id": `${SITE_URL}/#person` },
-  significantLink: [`${SITE_URL}/contact?reason=Speaking%20engagement`, `${SITE_URL}/media`],
+  significantLink: [`${SITE_URL}/contact?reason=Speaking%20engagement`, `${SITE_URL}${ONE_SHEET_PATH}`, `${SITE_URL}/media`],
   mainEntity: {
     "@type": "ItemList",
     name: "Signature talks",
@@ -80,12 +80,23 @@ export default function SpeakingPage() {
           A neurologist&apos;s view of brain health, stroke care, and physician
           independence, for audiences who want substance over slides.
         </p>
-        <Link
-          href={CONTACT_HREF}
-          className="mt-8 inline-block rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-gold-light"
-        >
-          Request a speaking date
-        </Link>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-gold-light"
+          >
+            Book a 15-minute call
+          </a>
+          <a
+            href={ONE_SHEET_PATH}
+            download
+            className="text-xs font-semibold uppercase tracking-[0.15em] text-cream/80 underline decoration-cream/30 underline-offset-4 transition-colors hover:text-gold"
+          >
+            Download the speaker one-sheet (PDF)
+          </a>
+        </div>
       </PageHeader>
 
       <div className="px-6 py-16 md:py-24">
@@ -130,12 +141,25 @@ export default function SpeakingPage() {
               <p className="font-serif text-2xl leading-snug text-navy">
                 Planning an event?
               </p>
-              <Link
-                href={CONTACT_HREF}
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-6 inline-block self-start rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-navy-light"
               >
-                Request a speaking date
-              </Link>
+                Book a 15-minute call
+              </a>
+              <p className="mt-3 text-sm text-navy/70">
+                Prefer to write?{" "}
+                <Link href={CONTACT_HREF} className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
+                  Send the details
+                </Link>{" "}
+                or{" "}
+                <a href={ONE_SHEET_PATH} download className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
+                  download the one-sheet
+                </a>
+                .
+              </p>
               <Link
                 href="/media"
                 className="mt-4 text-sm font-semibold text-gold-deep underline underline-offset-4 hover:text-navy"

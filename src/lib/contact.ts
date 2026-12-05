@@ -8,7 +8,7 @@ export const REASONS = [
   "Something else",
 ] as const;
 
-export type Payload = Partial<Record<"name" | "email" | "organization" | "reason" | "message" | "website", unknown>>;
+export type Payload = Partial<Record<"name" | "email" | "organization" | "reason" | "message" | "website" | "kind" | "consent", unknown>>;
 
 export const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 

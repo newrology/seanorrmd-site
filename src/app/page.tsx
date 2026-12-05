@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, PullQuote } from "@/components/editorial";
+import { VideoFacade } from "@/components/video-facade";
+import { APPEARANCES } from "@/lib/appearances";
 import { visibleEndorsements } from "@/lib/endorsements";
 
 export const metadata: Metadata = {
@@ -48,8 +50,16 @@ const credentials = [
   },
 ];
 
+const stats = [
+  { value: "54,000+", label: "Florida Doctor Magazine newsletter subscribers" },
+  { value: "Since 2004", label: "Florida Doctor Magazine in print" },
+  { value: "30+", label: "years in medicine, M.D. 1995" },
+  { value: "898", label: "Medium followers, essays since 2015" },
+];
+
 export default function Home() {
   const endorsements = visibleEndorsements();
+  const intro = APPEARANCES[0];
   return (
     <div>
       {/* Hero: dark band with a large portrait, in the manner of an author's page */}
@@ -60,6 +70,11 @@ export default function Home() {
             <h1 className="mt-6 font-serif text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl">
               Sean C. Orr, M.D.
             </h1>
+            {/* Positioning line: what he does and who it is for, so a first-time visitor knows they are in the right place. */}
+            <p className="mt-5 max-w-xl font-serif text-2xl leading-snug text-cream md:text-3xl">
+              A neurologist who speaks and writes on brain health, stroke care,
+              and physician independence.
+            </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/80 md:text-lg">
               Fellowship-trained neurologist building the infrastructure for
               physician-led brain health innovation. Through clinical practice,
@@ -69,18 +84,19 @@ export default function Home() {
                 doctors who own their voice own their future.
               </em>
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            {/* One primary action; the second link is quieter on purpose. */}
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
-                href="/about"
+                href="/speaking"
                 className="rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-gold-light"
               >
-                About Dr. Orr
+                Book Dr. Orr to speak
               </Link>
               <Link
-                href="/contact"
-                className="rounded-full border border-cream/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-cream transition-colors hover:border-gold hover:text-gold"
+                href="/about"
+                className="text-xs font-semibold uppercase tracking-[0.15em] text-cream/80 underline decoration-cream/30 underline-offset-4 transition-colors hover:text-gold"
               >
-                Get in touch
+                About Dr. Orr
               </Link>
             </div>
           </div>
@@ -112,6 +128,47 @@ export default function Home() {
           ))}
         </dl>
       </section>
+
+      {/* Number strip: verified figures only. Sources: FDM newsletter count (Ventures page),
+          FDM in print since 2004 (Sean, Dec 2 2026), M.D. 1995, public Medium profile @drseanorr
+          (898 followers, essays since Dec 2015; checked Dec 5 2026). */}
+      <section className="band-dark px-6 py-12 text-cream" aria-label="By the numbers">
+        <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center md:text-left">
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <span className="block font-serif text-4xl text-gold md:text-5xl">{s.value}</span>
+                <span className="mt-2 block text-sm leading-snug text-cream/75">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Short video near the top: lets visitors hear him before they read further. */}
+      {intro && (
+        <section className="px-6 pt-16 md:pt-24" aria-labelledby="watch-heading">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.3fr]">
+            <div>
+              <Eyebrow>Watch</Eyebrow>
+              <h2 id="watch-heading" className="mt-4 font-serif text-3xl font-medium leading-tight text-navy md:text-4xl">
+                Hear how Dr. Orr thinks about the brain, medicine, and building
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-navy/75">
+                {intro.show} with {intro.host} on {intro.outlet}.
+              </p>
+              <Link
+                href="/media"
+                className="mt-5 inline-block text-sm font-semibold text-gold-deep underline underline-offset-4 hover:text-navy"
+              >
+                More interviews and talks <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+            <VideoFacade youtubeId={intro.youtubeId} title={intro.title} />
+          </div>
+        </section>
+      )}
 
       {/* Properties */}
       <section className="px-6 py-16 md:py-24">

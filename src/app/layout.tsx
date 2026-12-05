@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { Inter, Newsreader } from "next/font/google";
@@ -112,6 +113,9 @@ function Footer() {
             <p className="mt-1 text-xs uppercase tracking-[0.15em] text-gold/80">
               Neurologist &middot; Physician Entrepreneur &middot; Media Operator
             </p>
+            <div className="mt-6 flex justify-center sm:justify-start">
+              <NewsletterSignup tone="dark" />
+            </div>
           </div>
           <nav aria-label="Ventures">
             <h2 className={footerHeading}>Ventures</h2>
