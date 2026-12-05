@@ -184,6 +184,18 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* How I use AI */}
+        <section className="mt-12" aria-labelledby="ai-heading">
+          <Eyebrow>A note on method</Eyebrow>
+          <h2 id="ai-heading" className="mt-4 font-serif text-3xl font-medium text-navy">How I use AI</h2>
+          <p className="mt-6 text-base leading-relaxed text-navy/80 md:text-[1.0625rem]">
+            I use AI tools, including agents I&apos;ve built, for research,
+            first drafts, and routine work across my companies. Nothing goes out
+            under my name without my review, and my personal essays are my own
+            writing.
+          </p>
+        </section>
+
         {/* External Links */}
         <section className="mt-12">
           <Eyebrow>Find Me Elsewhere</Eyebrow>

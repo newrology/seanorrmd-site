@@ -11,6 +11,7 @@ const PAGES: { path: string; changeFrequency: Freq; priority: number }[] = [
   { path: "/ventures", changeFrequency: "monthly", priority: 0.8 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
   { path: "/media", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/speaking", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },

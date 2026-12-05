@@ -75,8 +75,14 @@ export default function MediaPage() {
       />
       <PageHeader eyebrow="Press" title="Media & Speaking">
         <p>
-          Talks, interviews, and media appearances. For media inquiries, please
-          use the{" "}
+          Talks, interviews, and media appearances. To book a talk, see{" "}
+          <Link
+            href="/speaking"
+            className="font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:text-gold-light"
+          >
+            Speaking
+          </Link>
+          . For media inquiries, please use the{" "}
           <Link
             href="/contact"
             className="font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:text-gold-light"

@@ -40,10 +40,11 @@ export function pageMeta({ title, description, path }: { title: string; descript
  * Update the date when a page's content changes, so search engines can trust it.
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-11-29",
-  "/about": "2026-11-29",
+  "/": "2026-12-05",
+  "/about": "2026-12-05",
   "/ventures": "2026-11-30",
-  "/media": "2026-11-30",
+  "/media": "2026-12-05",
+  "/speaking": "2026-12-05",
   "/blog": "2026-11-29",
   "/faq": "2026-11-29",
   "/contact": "2026-11-29",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, PullQuote } from "@/components/editorial";
+import { visibleEndorsements } from "@/lib/endorsements";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -48,6 +49,7 @@ const credentials = [
 ];
 
 export default function Home() {
+  const endorsements = visibleEndorsements();
   return (
     <div>
       {/* Hero: dark band with a large portrait, in the manner of an author's page */}
@@ -153,6 +155,41 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Colleague quotes: approved quotes only on the live site (lib/endorsements.ts) */}
+      {endorsements.length > 0 && (
+        <section className="border-t border-navy/10 bg-white px-6 py-16 md:py-24" aria-labelledby="colleagues-heading">
+          <div className="mx-auto max-w-5xl">
+            <Eyebrow>In their words</Eyebrow>
+            <h2 id="colleagues-heading" className="mt-4 font-serif text-3xl font-medium leading-tight text-navy md:text-4xl">
+              What colleagues say
+            </h2>
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              {endorsements.map((e, i) => (
+                <figure
+                  key={`${e.name}-${i}`}
+                  className={`flex flex-col rounded-xl border p-7 ${
+                    e.approved ? "border-navy/10 bg-cream" : "border-dashed border-gold/60 bg-cream/60"
+                  }`}
+                >
+                  {!e.approved && (
+                    <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">
+                      Preview only: awaiting permission
+                    </p>
+                  )}
+                  <blockquote className="flex-1 font-serif text-lg italic leading-snug text-navy">
+                    &ldquo;{e.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-5 border-t border-navy/10 pt-4">
+                    <p className="text-sm font-semibold text-navy">{e.name}</p>
+                    <p className="mt-1 text-xs text-gray">{e.role}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Closing quote band, from Sean's own writing on The Neuroeconomy */}
       <section className="band-paper px-6 py-20 md:py-28">

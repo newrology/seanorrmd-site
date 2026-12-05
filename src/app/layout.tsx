@@ -55,6 +55,7 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/ventures", label: "Ventures" },
   { href: "/media", label: "Media" },
+  { href: "/speaking", label: "Speaking" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];

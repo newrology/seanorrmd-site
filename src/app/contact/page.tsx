@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { REASONS } from "@/lib/contact";
 import { CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
 import { PageHeader } from "@/components/editorial";
@@ -14,6 +14,15 @@ export default function ContactPage() {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
   const [name, setName] = useState("");
+  const reasonRef = useRef<HTMLSelectElement>(null);
+
+  // Links like /contact?reason=Speaking%20engagement preselect the topic.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("reason");
+    if (wanted && reasonRef.current && (REASONS as readonly string[]).includes(wanted)) {
+      reasonRef.current.value = wanted;
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -94,7 +103,7 @@ export default function ContactPage() {
           </div>
           <div>
             <label htmlFor="reason" className="block text-sm font-medium text-navy">What is this about?</label>
-            <select id="reason" name="reason" required defaultValue="" className={field}>
+            <select ref={reasonRef} id="reason" name="reason" required defaultValue="" className={field}>
               <option value="" disabled>Choose one</option>
               {REASONS.map((r) => (
                 <option key={r} value={r}>{r}</option>
