@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const LAST_UPDATED = "November 30, 2026";
+const LAST_UPDATED = "December 5, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -45,6 +45,17 @@ export default function PrivacyPage() {
             name, email address, organization (if you give one), the topic you choose, and your
             message.
           </p>
+          <p>
+            If you sign up for essays by email, I receive your email address and the date you signed
+            up, and I use it only to send you new essays. You can unsubscribe at any time by replying
+            to any essay email or writing to me.
+          </p>
+          <p>
+            If you book a call through the &ldquo;Book a 15-minute call&rdquo; link, you leave this
+            Site for a scheduling page run by LeadConnector (GoHighLevel). The details you enter there
+            go to my calendar so I can hold the call, and LeadConnector&apos;s own privacy policy
+            applies to that page.
+          </p>
           <h3>Information collected automatically</h3>
           <p>
             Like any website, the Site&apos;s hosting provider records basic technical information
@@ -67,7 +78,7 @@ export default function PrivacyPage() {
             operating system and device type, and I see only the totals.
           </p>
           <p>
-            The Media page can play interview videos hosted on YouTube. Nothing loads from YouTube
+            The home and Media pages can play interview videos hosted on YouTube. Nothing loads from YouTube
             until you press play. The video then plays in YouTube&apos;s privacy-enhanced mode, from
             youtube-nocookie.com, and Google&apos;s privacy policy applies to that playback.
           </p>

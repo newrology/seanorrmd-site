@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/editorial";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import { sortedPosts } from "@/lib/posts";
 import { pageMeta } from "@/lib/meta";
 
@@ -33,6 +34,9 @@ export default function BlogPage() {
               <p className="mt-3 text-sm leading-relaxed text-navy/70">
                 The first series, on The Neuroeconomy, is in the works.
               </p>
+              <div className="mt-8 flex justify-center text-left">
+                <NewsletterSignup />
+              </div>
             </div>
           ) : (
             <ul className="divide-y divide-navy/10 border-y border-navy/10">
@@ -51,6 +55,11 @@ export default function BlogPage() {
                 </li>
               ))}
             </ul>
+          )}
+          {posts.length > 0 && (
+            <div className="mt-12 flex justify-center">
+              <NewsletterSignup />
+            </div>
           )}
         </div>
       </div>

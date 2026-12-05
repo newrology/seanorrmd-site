@@ -4,6 +4,14 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://seanorrmd.
 export const CONTACT_EMAIL = "sean@neurogenesisproject.com";
 export const PATIENT_URL = "https://neurogenesisproject.com";
 
+// 15-minute "Speaking & Media Intro Call" calendar in the Doctor Media Group
+// GoHighLevel account (calendar VvryLXzDOMjUF6orf1FG, Google Meet, made Dec 5 2026).
+// Opens in a new tab on LeadConnector's booking page; nothing loads on this site.
+export const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/VvryLXzDOMjUF6orf1FG";
+
+// One-page speaker sheet (bio, headshot, talks, past appearances) in /public.
+export const ONE_SHEET_PATH = "/sean-orr-md-speaker-one-sheet.pdf";
+
 // Verified identity profiles (Person schema sameAs + "Find me elsewhere").
 export const PROFILES = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/seanorrmd/" },

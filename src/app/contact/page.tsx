@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { REASONS } from "@/lib/contact";
-import { CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
+import { BOOKING_URL, CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
 import { PageHeader } from "@/components/editorial";
 
 type State = "idle" | "sending" | "sent" | "error";
@@ -84,6 +84,13 @@ export default function ContactPage() {
             neurogenesisproject.com
           </a>
           . Please don&apos;t include medical information here.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-navy/75">
+          Planning a talk, panel, or interview? You can{" "}
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-deep underline decoration-gold/50 underline-offset-4">
+            book a 15-minute call
+          </a>{" "}
+          instead.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-10 space-y-6 rounded-xl border border-navy/10 bg-white p-6 shadow-[0_18px_40px_-28px_rgba(26,26,46,0.45)] md:p-8">
