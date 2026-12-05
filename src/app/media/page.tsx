@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Media & Speaking",
+  title: "Media",
   description:
     "Press mentions, podcast appearances, conference talks, and The Braincast video series from Dr. Sean C. Orr.",
   path: "/media",
@@ -25,7 +25,7 @@ const appearancesJsonLd = {
   "@type": "CollectionPage",
   "@id": `${SITE_URL}/media#appearances`,
   url: `${SITE_URL}/media`,
-  name: "Media and speaking: Sean C. Orr, M.D.",
+  name: "Media: Sean C. Orr, M.D.",
   about: { "@id": `${SITE_URL}/#person` },
   hasPart: APPEARANCES.map((a) => ({
     "@type": "VideoObject",
@@ -45,12 +45,22 @@ const talksJsonLd = TALKS.map((t) => ({
   "@context": "https://schema.org",
   "@type": "Event",
   name: `${t.event}: ${t.session}`,
+  description: t.description,
   startDate: t.date,
+  endDate: t.date,
+  eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  image: [`${SITE_URL}/opengraph-image`],
+  organizer: { "@type": "Organization", name: t.organizer },
   location: {
     "@type": "Place",
     name: t.venue,
-    address: t.city,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: t.city.split(", ")[0],
+      addressRegion: t.city.split(", ")[1],
+      addressCountry: "US",
+    },
   },
   performer: { "@id": `${SITE_URL}/#person` },
 }));
@@ -73,7 +83,7 @@ export default function MediaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(talksJsonLd).replace(/</g, "\\u003c") }}
       />
-      <PageHeader eyebrow="Press" title="Media & Speaking">
+      <PageHeader eyebrow="Press" title="Media">
         <p>
           Talks, interviews, and media appearances. To book a talk, see{" "}
           <Link

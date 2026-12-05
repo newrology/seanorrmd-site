@@ -162,7 +162,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl">
             <Eyebrow>In their words</Eyebrow>
             <h2 id="colleagues-heading" className="mt-4 font-serif text-3xl font-medium leading-tight text-navy md:text-4xl">
-              What colleagues say
+              What colleagues and clients say
             </h2>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
               {endorsements.map((e, i) => (

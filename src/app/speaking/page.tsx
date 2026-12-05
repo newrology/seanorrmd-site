@@ -46,7 +46,26 @@ const speakingJsonLd = {
   "@id": `${SITE_URL}/speaking#page`,
   url: `${SITE_URL}/speaking`,
   name: "Speaking: Sean C. Orr, M.D.",
+  description:
+    "Keynotes, panels, and interviews with Dr. Sean C. Orr on The Neuroeconomy, stroke care, and physician independence.",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@id": `${SITE_URL}/#person` },
+  significantLink: [`${SITE_URL}/contact?reason=Speaking%20engagement`, `${SITE_URL}/media`],
+  mainEntity: {
+    "@type": "ItemList",
+    name: "Signature talks",
+    itemListElement: talks.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: t.title,
+        description: t.description,
+        audience: { "@type": "Audience", audienceType: t.audience },
+        creator: { "@id": `${SITE_URL}/#person` },
+      },
+    })),
+  },
 };
 
 export default function SpeakingPage() {

@@ -5,7 +5,7 @@
  * exact words, name and title, and set `approved: true` once you have it.
  * Never paraphrase, never write a quote for someone, and never use patients.
  *
- * Entries with `approved: true` are placeholders. They show only on preview
+ * Entries with `approved: false` are placeholders. They show only on preview
  * deployments, marked as placeholders, and never on the live site.
  */
 export type Endorsement = {

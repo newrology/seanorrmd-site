@@ -9,6 +9,8 @@ export type Talk = {
   date: string; // ISO date of the talk
   venue: string;
   city: string;
+  organizer: string;
+  description: string;
 };
 
 export const TALKS: Talk[] = [
@@ -19,5 +21,8 @@ export const TALKS: Talk[] = [
     date: "2025-08-27",
     venue: "Prime Osborn Convention Center",
     city: "Jacksonville, Florida",
+    organizer: "StratCraft",
+    description:
+      "Dr. Sean C. Orr joined a panel on scaling mental health care to meet growing demand, part of the Disrupt Health program at the Disrupt IT conference during Jax Tech Fest 2025.",
   },
 ];
