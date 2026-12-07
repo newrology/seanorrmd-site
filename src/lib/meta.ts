@@ -41,7 +41,7 @@ export function pageMeta({ title, description, path }: { title: string; descript
  */
 export const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-12-05",
-  "/about": "2026-12-05",
+  "/about": "2026-12-07",
   "/ventures": "2026-11-30",
   "/media": "2026-12-05",
   "/speaking": "2026-12-05",

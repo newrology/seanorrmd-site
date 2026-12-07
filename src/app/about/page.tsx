@@ -190,9 +190,10 @@ export default function AboutPage() {
           <h2 id="ai-heading" className="mt-4 font-serif text-3xl font-medium text-navy">How I use AI</h2>
           <p className="mt-6 text-base leading-relaxed text-navy/80 md:text-[1.0625rem]">
             I use AI tools, including agents I&apos;ve built, for research,
-            first drafts, and routine work across my companies. Nothing goes out
-            under my name without my review, and my personal essays are my own
-            writing.
+            first drafts, and routine work across my companies. My blog posts
+            here start as my own dictation, and AI helps with transcription,
+            editing, research and fact-checking. Nothing goes out under my name
+            without my review and approval.
           </p>
         </section>
 
