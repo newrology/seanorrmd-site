@@ -11,8 +11,6 @@ const BODIES: Record<string, ComponentType> = {
   "living-through-the-neuroeconomy": LivingThroughTheNeuroeconomy,
 };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return POSTS.map((post) => ({ slug: post.slug }));
 }

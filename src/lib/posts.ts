@@ -2,6 +2,8 @@
 //
 // To add a post: put its body in src/content/blog/<slug>.tsx, add an entry
 // below, and map the slug to its body in src/app/blog/[slug]/page.tsx.
+// (Cache Components is on, so generateStaticParams must return at least one
+// post and the dynamicParams segment option is not allowed.)
 
 export type Post = {
   slug: string;
