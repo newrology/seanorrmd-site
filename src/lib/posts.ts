@@ -14,6 +14,11 @@ export type Post = {
   summary: string;
   /** Optional series name, e.g. "The Neuroeconomy". */
   series?: string;
+  /**
+   * The post's copy on Medium, where readers can comment. Leave out until the
+   * Medium copy is live; the "Join the conversation" block only shows when set.
+   */
+  mediumUrl?: string;
 };
 
 export const POSTS: Post[] = [
@@ -24,6 +29,7 @@ export const POSTS: Post[] = [
     summary:
       "Why I left conventional healthcare, how the economy moved from muscle to mind, and what COVID and AI mean for the intelligence we live on. The first essay in a series.",
     series: "The Neuroeconomy",
+    mediumUrl: "https://drseanorr.medium.com/living-through-the-neuroeconomy-119e51568899",
   },
 ];
 

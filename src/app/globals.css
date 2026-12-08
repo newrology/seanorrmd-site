@@ -108,3 +108,8 @@ footer :focus-visible,
     mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
   }
 }
+
+/* Share menu is a light panel, even when opened from a dark band. */
+.band-dark .share-panel :focus-visible {
+  outline-color: var(--gold-deep);
+}
