@@ -8,10 +8,10 @@ export const PATIENT_URL = "https://neurogenesisproject.com";
 // GoHighLevel account (calendar VvryLXzDOMjUF6orf1FG, Google Meet, made Dec 5 2026).
 // Opens in a new tab on LeadConnector's booking page; nothing loads on this site.
 export const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/VvryLXzDOMjUF6orf1FG";
-// Held off the live site (Sean, Dec 8 2026) until his NGP Google calendar is added
-// to GoHighLevel's conflict check; until then the calendar can offer times during
-// patient visits. While false, every "book a call" spot falls back to the contact form.
-export const BOOKING_ENABLED = false;
+// On since Dec 8 2026 (Sean's yes): his NGP Google calendar (sean@neurogenesisproject.com)
+// is now a conflict calendar in GoHighLevel, so the booking page skips patient visits.
+// Set to false to send every "book a call" spot back to the contact form.
+export const BOOKING_ENABLED = true;
 
 // One-page speaker sheet (bio, headshot, talks, past appearances) in /public.
 export const ONE_SHEET_PATH = "/sean-orr-md-speaker-one-sheet.pdf";

@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const LAST_UPDATED = "December 5, 2026";
+const LAST_UPDATED = "December 8, 2026";
 
 export default function PrivacyPage() {
   return (
