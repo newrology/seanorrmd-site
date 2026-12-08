@@ -1,10 +1,7 @@
 // Blog posts. Each post is published only after Sean approves its final text.
 //
-// To publish the first post: add it below, then add the post page at
-// src/app/blog/[slug]/page.tsx (with generateStaticParams over POSTS and
-// `export const dynamicParams = false`). That page is not in the codebase yet
-// because, with Cache Components on, a dynamic route whose
-// generateStaticParams returns no params fails the build.
+// To add a post: put its body in src/content/blog/<slug>.tsx, add an entry
+// below, and map the slug to its body in src/app/blog/[slug]/page.tsx.
 
 export type Post = {
   slug: string;
@@ -17,7 +14,20 @@ export type Post = {
   series?: string;
 };
 
-export const POSTS: Post[] = [];
+export const POSTS: Post[] = [
+  {
+    slug: "living-through-the-neuroeconomy",
+    title: "Living Through the Neuroeconomy",
+    date: "2026-12-08",
+    summary:
+      "Why I left conventional healthcare, how the economy moved from muscle to mind, and what COVID and AI mean for the intelligence we live on. The first essay in a series.",
+    series: "The Neuroeconomy",
+  },
+];
+
+export function getPost(slug: string): Post | undefined {
+  return POSTS.find((p) => p.slug === slug);
+}
 
 export function sortedPosts(): Post[] {
   return [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
