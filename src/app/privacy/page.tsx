@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHeader, Prose } from "@/components/editorial";
-import { CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
+import { BOOKING_ENABLED, CONTACT_EMAIL, PATIENT_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
@@ -50,12 +50,14 @@ export default function PrivacyPage() {
             up, and I use it only to send you new essays. You can unsubscribe at any time by replying
             to any essay email or writing to me.
           </p>
+          {BOOKING_ENABLED && (
           <p>
             If you book a call through the &ldquo;Book a 15-minute call&rdquo; link, you leave this
             Site for a scheduling page run by LeadConnector (GoHighLevel). The details you enter there
             go to my calendar so I can hold the call, and LeadConnector&apos;s own privacy policy
             applies to that page.
           </p>
+          )}
           <h3>Information collected automatically</h3>
           <p>
             Like any website, the Site&apos;s hosting provider records basic technical information

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Eyebrow, PageHeader } from "@/components/editorial";
-import { BOOKING_URL, ONE_SHEET_PATH, SITE_URL } from "@/lib/site";
+import { BOOKING_ENABLED, BOOKING_URL, ONE_SHEET_PATH, SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
@@ -32,11 +32,17 @@ const talks = [
   },
 ];
 
-const steps = [
-  "Book a 15-minute call, or send the event, date, audience, and format.",
-  "We talk through the room and the topic to see if it's a fit.",
-  "You get a confirmed topic, bio, and headshot for your program.",
-];
+const steps = BOOKING_ENABLED
+  ? [
+      "Book a 15-minute call, or send the event, date, audience, and format.",
+      "We talk through the room and the topic to see if it's a fit.",
+      "You get a confirmed topic, bio, and headshot for your program.",
+    ]
+  : [
+      "Send the event, date, audience, and format.",
+      "We set up a short call to see if it's a fit.",
+      "You get a confirmed topic, bio, and headshot for your program.",
+    ];
 
 const CONTACT_HREF = "/contact?reason=Speaking%20engagement";
 
@@ -81,14 +87,23 @@ export default function SpeakingPage() {
           independence, for audiences who want substance over slides.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-gold-light"
-          >
-            Book a 15-minute call
-          </a>
+          {BOOKING_ENABLED ? (
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-gold-light"
+            >
+              Book a 15-minute call
+            </a>
+          ) : (
+            <Link
+              href={CONTACT_HREF}
+              className="inline-block rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-gold-light"
+            >
+              Request a speaking date
+            </Link>
+          )}
           <a
             href={ONE_SHEET_PATH}
             download
@@ -141,25 +156,45 @@ export default function SpeakingPage() {
               <p className="font-serif text-2xl leading-snug text-navy">
                 Planning an event?
               </p>
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-block self-start rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-navy-light"
-              >
-                Book a 15-minute call
-              </a>
-              <p className="mt-3 text-sm text-navy/70">
-                Prefer to write?{" "}
-                <Link href={CONTACT_HREF} className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
-                  Send the details
-                </Link>{" "}
-                or{" "}
-                <a href={ONE_SHEET_PATH} download className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
-                  download the one-sheet
-                </a>
-                .
-              </p>
+              {BOOKING_ENABLED ? (
+                <>
+                  <a
+                    href={BOOKING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-block self-start rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-navy-light"
+                  >
+                    Book a 15-minute call
+                  </a>
+                  <p className="mt-3 text-sm text-navy/70">
+                    Prefer to write?{" "}
+                    <Link href={CONTACT_HREF} className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
+                      Send the details
+                    </Link>{" "}
+                    or{" "}
+                    <a href={ONE_SHEET_PATH} download className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
+                      download the one-sheet
+                    </a>
+                    .
+                  </p>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href={CONTACT_HREF}
+                    className="mt-6 inline-block self-start rounded-full bg-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-navy-light"
+                  >
+                    Request a speaking date
+                  </Link>
+                  <p className="mt-3 text-sm text-navy/70">
+                    Need a bio for your program?{" "}
+                    <a href={ONE_SHEET_PATH} download className="font-semibold text-gold-deep underline underline-offset-4 hover:text-navy">
+                      Download the one-sheet
+                    </a>
+                    .
+                  </p>
+                </>
+              )}
               <Link
                 href="/media"
                 className="mt-4 text-sm font-semibold text-gold-deep underline underline-offset-4 hover:text-navy"
