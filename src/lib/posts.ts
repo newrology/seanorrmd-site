@@ -55,6 +55,14 @@ export const POSTS: Post[] = [
       "Why one-size-fits-all care fails patients, how sham peer review silences physicians, and what transparency, praxis and power would restore. Written in 2018.",
     mediumUrl: "https://drseanorr.medium.com/procrustean-medicine-a096bcfcd358",
   },
+  {
+    slug: "short-selling-medicine",
+    title: "Short Selling Medicine",
+    date: "2021-02-08",
+    summary:
+      "How investors bet against your health: the GameStop squeeze, and how short sellers used my whistleblower case in their campaign against Questcor. Written in 2021.",
+    mediumUrl: "https://drseanorr.medium.com/short-selling-medicine-ca296a76a76a",
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {

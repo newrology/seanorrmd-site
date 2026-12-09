@@ -10,12 +10,14 @@ import LivingThroughTheNeuroeconomy from "@/content/blog/living-through-the-neur
 import WhatIsOptimalHealth from "@/content/blog/what-is-optimal-health";
 import NeuroDesign from "@/content/blog/neurodesign";
 import ProcrusteanMedicine from "@/content/blog/procrustean-medicine";
+import ShortSellingMedicine from "@/content/blog/short-selling-medicine";
 
 const BODIES: Record<string, ComponentType> = {
   "living-through-the-neuroeconomy": LivingThroughTheNeuroeconomy,
   "what-is-optimal-health": WhatIsOptimalHealth,
   neurodesign: NeuroDesign,
   "procrustean-medicine": ProcrusteanMedicine,
+  "short-selling-medicine": ShortSellingMedicine,
 };
 
 export function generateStaticParams() {
