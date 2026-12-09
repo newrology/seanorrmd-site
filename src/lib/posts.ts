@@ -39,6 +39,14 @@ export const POSTS: Post[] = [
       "My 2017 attempt to define Optimal Health, why our standard of living rests on our standard of cognition, and the technologies that could make it reachable for everyone.",
     mediumUrl: "https://drseanorr.medium.com/answering-the-question-what-is-optimal-health-9cd40eeeff64",
   },
+  {
+    slug: "neurodesign",
+    title: "NeuroDesign",
+    date: "2017-04-15",
+    summary:
+      "My 2017 map of the ideas I keep returning to: the neurosciences, the Neuroeconomy, Optimal Health, neuroenhancement, neurotheology and the antifragile physician.",
+    mediumUrl: "https://medium.com/series/neurodesign-9201b73f4aeb",
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {
