@@ -31,6 +31,14 @@ export const POSTS: Post[] = [
     series: "The Neuroeconomy",
     mediumUrl: "https://drseanorr.medium.com/living-through-the-neuroeconomy-119e51568899",
   },
+  {
+    slug: "what-is-optimal-health",
+    title: "Answering the Question: What Is Optimal Health?",
+    date: "2017-04-10",
+    summary:
+      "My 2017 attempt to define Optimal Health, why our standard of living rests on our standard of cognition, and the technologies that could make it reachable for everyone.",
+    mediumUrl: "https://drseanorr.medium.com/answering-the-question-what-is-optimal-health-9cd40eeeff64",
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {
