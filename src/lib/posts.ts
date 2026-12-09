@@ -47,6 +47,14 @@ export const POSTS: Post[] = [
       "My 2017 map of the ideas I keep returning to: the neurosciences, the Neuroeconomy, Optimal Health, neuroenhancement, neurotheology and the antifragile physician.",
     mediumUrl: "https://medium.com/series/neurodesign-9201b73f4aeb",
   },
+  {
+    slug: "procrustean-medicine",
+    title: "Procrustean Medicine",
+    date: "2018-06-15",
+    summary:
+      "Why one-size-fits-all care fails patients, how sham peer review silences physicians, and what transparency, praxis and power would restore. Written in 2018.",
+    mediumUrl: "https://drseanorr.medium.com/procrustean-medicine-a096bcfcd358",
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {

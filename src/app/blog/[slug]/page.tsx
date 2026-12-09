@@ -9,11 +9,13 @@ import { SITE_URL } from "@/lib/site";
 import LivingThroughTheNeuroeconomy from "@/content/blog/living-through-the-neuroeconomy";
 import WhatIsOptimalHealth from "@/content/blog/what-is-optimal-health";
 import NeuroDesign from "@/content/blog/neurodesign";
+import ProcrusteanMedicine from "@/content/blog/procrustean-medicine";
 
 const BODIES: Record<string, ComponentType> = {
   "living-through-the-neuroeconomy": LivingThroughTheNeuroeconomy,
   "what-is-optimal-health": WhatIsOptimalHealth,
   neurodesign: NeuroDesign,
+  "procrustean-medicine": ProcrusteanMedicine,
 };
 
 export function generateStaticParams() {
